@@ -1,43 +1,38 @@
 import Image from "next/image";
+import type { Metadata } from "next";
+import Education from "./components/education.jsx";
+import { Autour_One } from "next/font/google";
+import Navbar from "./components/navbar.jsx";
 
-export default function Home() {
+export default function About() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <nav className="flex w-full max-w-3xl items-center justify-between py-8 px-16 sm:px-8">
-        <a
-          className="flex items-center gap-2 text-sm font-medium text-zinc-800 transition-colors hover:text-zinc-600 dark:text-zinc-200 dark:hover:text-zinc-400"
-          href="/"
-        >
-          <Image
-            className="h-4 w-4"
-            src="/JessNlogo.png"
-            alt="Jess Nelson logomark"
-            width={16}
-            height={16}
-          />
-          About Me
-        </a>
-      </nav>
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+      <Navbar />
+      <main className="flex flex-1 mt-26 w-full max-w-3xl flex-col items-center justify-between py-4 px-16 bg-white dark:bg-black sm:items-start">
+        <div className="rounded-full bg-[#B2DBD9] h-[267px] w-[200px] relative place-self-center">
         <Image
-          className="h-[400px] w-[300px]"
+          className="absolute rounded-full object-cover"
           src="/JessN.jpeg"
           alt="Jess Nelson"
-          width= {800}
-          height={100}
+          width= {200}
+          height={230}
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Hello, I am Jess(ica) Nelson.
+        </div>
+        <div className="flex flex-col items-center gap-5 text-center place-self-center">
+          <h1 className="text-3xl font-semibold leading-10 text-[#071013] dark:text-zinc-50">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#547AA5] to-[#B2DBD9]">
+              Hello, I am{" "}
+            </span>
+            Jess(ica) Nelson.
           </h1>
           <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
             I am a Web Developer from the United States.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+        <div className="flex flex-col gap-5 text-base font-medium sm:flex-row place-self-center">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
+            className="flex h-16 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#547AA5] to-[#B2DBD9] px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
             href="https://github.com/Peanut1019"
             target="_blank"
             rel="noopener noreferrer"
@@ -45,14 +40,14 @@ export default function Home() {
             <Image
               className="h-[14px] w-4"
               src="/Github.svg"
-              alt="Vercel logomark"
+              alt="Github logo"
               width={16}
               height={14}
             />
             Github
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
+            className="flex h-16 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#B2DBD9] to-[#547AA5] px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
             href="https://www.linkedin.com/in/jessicanelsonnelson5"
             target="_blank"
             rel="noopener noreferrer"
@@ -60,17 +55,26 @@ export default function Home() {
             LinkedIn
           </a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium">
-          <h2 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Education
-          </h2>
+        <div className="flex flex-col gap-4 text-base font-medium place-self-center">
+          <Education />
           </div>
-          <div className="flex flex-col gap-4 text-base font-medium">
+      </main>
+    </div>
+  );
+}
+
+export function Experience() {
+  return (
+<div className="flex flex-col gap-4 text-base font-medium">
           <h2 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             Experience
           </h2>
           </div>
-        <div className="flex flex-col gap-4 text-base font-medium">
+          );
+        }
+export function Skillset() {
+  return (
+<div className="flex flex-col gap-4 text-base font-medium">
           <h2 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             Skillset
           </h2>
@@ -87,7 +91,5 @@ export default function Home() {
             <li>Detail-Oriented- I pay close attention to detail and ensure high-quality output in all my work.</li>
           </ul>
           </div>
-      </main>
-    </div>
-  );
-}
+          );
+        }
