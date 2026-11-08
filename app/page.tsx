@@ -1,14 +1,48 @@
+"use client";
 import Image from "next/image";
+import React, { useTransition, useState } from "react";
 import type { Metadata } from "next";
 import Education from "./components/education.jsx";
+import Experience from "./components/expirience.jsx";
+import Skillset from "./components/skilset.jsx";
 import { Autour_One } from "next/font/google";
 import Navbar from "./components/navbar.jsx";
+import TabButton from "./components/tabButton.jsx";
+import Projects from "./components/projects.jsx";
+import EmailSection from "./components/contact.jsx";
+import Footer from "./components/footer.jsx";
+
+const TAB_DATA = [
+  {
+    id: "education",
+    label: "Education",
+    content: <Education />
+  },
+  {
+    id: "experience",
+    label: "Experience",
+    content: <Experience />
+  },
+  {
+    id: "skillset",
+    label: "Skillset",
+    content: <Skillset />
+  }
+]
 
 export default function About() {
+  const [tab, setTab] = useState("Education");
+  const [isPending, startTransition] = useTransition();
+
+  const handleTabChange = (id: string) => {
+    startTransition(() => {
+      setTab(id);
+    });
+  };
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <Navbar />
-      <main className="flex flex-1 mt-26 w-full max-w-3xl flex-col items-center justify-between py-4 px-16 bg-white dark:bg-black sm:items-start">
+      <main className="flex flex-1 mt-26 w-full flex-col items-center justify-between py-4 px-16 bg-white dark:bg-black sm:items-start">
         <div className="rounded-full bg-[#B2DBD9] h-[267px] w-[200px] relative place-self-center">
         <Image
           className="absolute rounded-full object-cover"
@@ -55,41 +89,27 @@ export default function About() {
             LinkedIn
           </a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium place-self-center">
-          <Education />
+        <div className="md:grid md:grid-cols-2 mx-width-[800px] h-[600px] gap-4 mt-8 items-center font-medium sm:flex-row place-self-center">
+         <div>
+          <Image className="justify-self-center" src="/Click.webp" alt="Placeholder" width={500} height={500} />
+        </div>
+        <div>
+        <div className=" gap-4 text-base font-medium place-self-center mt-8 h-full">
+          <TabButton selectTab={() => handleTabChange ("education")} active={tab === "education"}>Education</TabButton>
+          <TabButton selectTab={() => handleTabChange ("experience")} active={tab === "experience"}>Experience</TabButton>
+          <TabButton selectTab={() => handleTabChange ("skillset")} active={tab === "skillset"}>Skillset</TabButton>
           </div>
+          <div className=" gap-4 text-base font-medium place-self-center mt-8 h-full">
+          {TAB_DATA.find((t) => t.id === tab)?.content}
+        </div>
+        </div>
+       </div>
+       <div className="flex flex-col gap-4 text-base font-medium place-self-center mt-8 h-full mx-width-[800px]">
+        <Projects />
+        <EmailSection />
+       </div>
+      <Footer />
       </main>
     </div>
   );
 }
-
-export function Experience() {
-  return (
-<div className="flex flex-col gap-4 text-base font-medium">
-          <h2 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Experience
-          </h2>
-          </div>
-          );
-        }
-export function Skillset() {
-  return (
-<div className="flex flex-col gap-4 text-base font-medium">
-          <h2 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Skillset
-          </h2>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            While learning to code and working with many different people and in different enviroments, I have developed these soft skills:
-          </p>
-          <ul className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            <li>Communication- I am able to communicate my ideas to technical and non-technical audiences.</li>
-            <li>Teamwork- I have the ability to collaborate effectively in settings that include people from diverse backgrounds.</li>
-            <li>Problem Solving- I have strong analytical, troubleshooting, and problem-solving skills</li>
-            <li>Adaptability- I can adjust to new situations and learn new skills quickly.</li>
-            <li>Time Management- I have the ability to move quickly, manage multiple priorities, and iterate without sacrificing quality.</li>
-            <li>Self-Starter- I am intrinsically motivated to take initiative and drive projects forward.</li>
-            <li>Detail-Oriented- I pay close attention to detail and ensure high-quality output in all my work.</li>
-          </ul>
-          </div>
-          );
-        }
