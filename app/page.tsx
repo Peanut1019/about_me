@@ -2,43 +2,17 @@
 import Image from "next/image";
 import React, { useTransition, useState } from "react";
 import type { Metadata } from "next";
-import Education from "./components/education.jsx";
-import Experience from "./components/expirience.jsx";
-import Skillset from "./components/skilset.jsx";
 import { Autour_One } from "next/font/google";
 import Navbar from "./components/navbar.jsx";
-import TabButton from "./components/tabButton.jsx";
+import HeroSection from "./components/heroSection.jsx"
 import Projects from "./components/projects.jsx";
 import EmailSection from "./components/contact.jsx";
 import Footer from "./components/footer.jsx";
+import Certificate from "./components/certificates.jsx";
+import FunSkills from "./components/funSkills.jsx";
 
-const TAB_DATA = [
-  {
-    id: "education",
-    label: "Education",
-    content: <Education />
-  },
-  {
-    id: "experience",
-    label: "Experience",
-    content: <Experience />
-  },
-  {
-    id: "skillset",
-    label: "Skillset",
-    content: <Skillset />
-  }
-]
 
 export default function About() {
-  const [tab, setTab] = useState("Education");
-  const [isPending, startTransition] = useTransition();
-
-  const handleTabChange = (id: string) => {
-    startTransition(() => {
-      setTab(id);
-    });
-  };
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <Navbar />
@@ -53,7 +27,7 @@ export default function About() {
           priority
         />
         </div>
-        <div className="flex flex-col items-center gap-5 text-center place-self-center">
+        <div id = "about" className="flex flex-col items-center text-center place-self-center py-2">
           <h1 className="text-3xl font-semibold leading-10 text-[#071013] dark:text-zinc-50">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#547AA5] to-[#B2DBD9]">
               Hello, I am{" "}
@@ -89,23 +63,13 @@ export default function About() {
             LinkedIn
           </a>
         </div>
-        <div className="md:grid md:grid-cols-2 mx-width-[800px] h-[600px] gap-4 mt-8 items-center font-medium sm:flex-row place-self-center">
-         <div>
-          <Image className="justify-self-center" src="/Click.webp" alt="Placeholder" width={500} height={500} />
+        <div className="flex flex-col gap-6 text-base font-medium place-self-center mt-8 h-full mx-width-[800px]">
+    <HeroSection />
         </div>
-        <div>
-        <div className=" gap-4 text-base font-medium place-self-center mt-8 h-full">
-          <TabButton selectTab={() => handleTabChange ("education")} active={tab === "education"}>Education</TabButton>
-          <TabButton selectTab={() => handleTabChange ("experience")} active={tab === "experience"}>Experience</TabButton>
-          <TabButton selectTab={() => handleTabChange ("skillset")} active={tab === "skillset"}>Skillset</TabButton>
-          </div>
-          <div className=" gap-4 text-base font-medium place-self-center mt-8 h-full">
-          {TAB_DATA.find((t) => t.id === tab)?.content}
-        </div>
-        </div>
-       </div>
-       <div className="flex flex-col gap-4 text-base font-medium place-self-center mt-8 h-full mx-width-[800px]">
+       <div className="flex flex-col gap-6 text-base font-medium place-self-center mt-8 h-full mx-width-[800px]">
         <Projects />
+        <Certificate />
+        <FunSkills />
         <EmailSection />
        </div>
       <Footer />
