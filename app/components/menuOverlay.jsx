@@ -12,8 +12,11 @@ const MenuOverlay = () => {
             <li><a href="/#projects" className="text-foreground dark:text-background hover:text-[#B6C776] dark:hover:text-[#B2DBD9]">
               Projects
             </a></li>
-            <li><a href="/#contact" className="text-foreground dark:text-background hover:text-[#B6C776] dark:hover:text-[#B2DBD9]">
-              Contact
+            <li><a href="/#certificates" className="text-foreground dark:text-background hover:text-[#B6C776] dark:hover:text-[#B2DBD9]">
+              Certificates
+            </a></li>
+            <li><a href="/#funSkills" className="text-foreground dark:text-background hover:text-[#B6C776] dark:hover:text-[#B2DBD9]">
+              Fun Skills
             </a></li>
         </ul>
     );
